@@ -81,8 +81,9 @@ function makeCaseGroup(name, cards, note) {
 
 document.querySelector('[data-simulation-cases]').append(...simulationBenchmarks.map(benchmark => {
   const cards = benchmark.tasks.map(([title, asset, successes, poster, trials = benchmark.trials]) => {
-    const successRate = Math.round(100 * successes / trials)
-    const successDenominator = benchmark.name === 'LIBERO-Long' ? trials : 100
+    const isCount = benchmark.name === 'LIBERO-Long'
+    const successRate = isCount ? successes : Math.round(100 * successes / trials)
+    const successDenominator = isCount ? trials : 100
     return makeVideoCase(title, asset, { context: benchmark.name, poster, outcome: 'Success', successRate, successDenominator, showOutcomeMark: false })
   })
   return makeCaseGroup(benchmark.name, cards, benchmark.note)
